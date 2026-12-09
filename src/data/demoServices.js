@@ -20,7 +20,7 @@ export const DEMO_SERVICES = [
   {
     id: 'general-contracting',
     title: 'General Contracting',
-    description: 'CEOTR Ltd delivers top-quality construction and contracting services with a focus on durability, efficiency, and transparency. From residential builds to commercial projects, we integrate modern methods with practical expertise to ensure timely and cost-effective execution. Our contracting team is committed to meeting client specifications while upholding industry standards.',
+    description: 'CEOTR Ltd handles construction and contracting work, from residential builds to commercial projects. We plan the job, supervise the work on site, and keep you updated on cost and progress until it is handed over.',
     icon: 'Building',
     priceRanges: {
       NGN: getPriceRange(10000000, 500000000),
@@ -39,7 +39,7 @@ export const DEMO_SERVICES = [
   {
     id: 'it-solutions',
     title: 'IT Solutions',
-    description: 'Our IT services help businesses streamline operations, secure data, and harness digital transformation. CEOTR Ltd provides software development, system integration, and IT support tailored to each client\'s unique challenges. We bridge the gap between technology and business goals.',
+    description: 'We help businesses with day-to-day IT: computers and software setup, websites, business tools and data backup. Tell us what is not working and we will suggest the simplest fix.',
     icon: 'Server',
     priceRanges: {
       NGN: getPriceRange(1500000, 50000000),
@@ -50,15 +50,15 @@ export const DEMO_SERVICES = [
       'Custom software and web apps',
       'ERP and business management solutions',
       'IT support and maintenance',
-      'Data security and backup systems',
-      'Cloud migration and integration'
+      'Data backup setup',
+      'Website hosting and setup'
     ],
     image: '/images/services/it-services.png'
   },
   {
     id: 'business-consulting',
     title: 'Business Development & Consulting',
-    description: 'We partner with entrepreneurs and organizations to design strategies that fuel growth and sustainability. Our consulting covers finance, operations, branding, and market entry. CEOTR Ltd helps businesses sharpen their edge and execute with clarity.',
+    description: 'We work with small businesses and organisations on planning, operations and branding. We help you decide what to do next and put a simple plan in writing.',
     icon: 'Briefcase',
     priceRanges: {
       NGN: getPriceRange(500000, 20000000),
@@ -69,7 +69,7 @@ export const DEMO_SERVICES = [
       'Strategic business planning',
       'Market analysis and entry strategy',
       'Branding and positioning',
-      'Financial modeling and advisory',
+      'Budgeting and planning support',
       'Process optimization'
     ],
     image: '/images/services/adminServices.PNG'
@@ -154,19 +154,6 @@ export const DEMO_PROJECTS = [
     completionDate: '2023',
     client: 'Jesus Power Arena Ministry',
     type: 'construction'
-  },
-  {
-    id: 'organic-farm-project',
-    title: 'Organic Farm Technology Integration',
-    description: 'Implemented modern farming technology and sustainable practices for an organic farm operation.',
-    image: '/images/portfolio/organicFarm.webp',
-    gallery: [
-      '/images/portfolio/organicFarm.webp'
-    ],
-    technologies: ['AgriTech', 'Sustainable Farming', 'IoT Monitoring'],
-    completionDate: '2024',
-    client: 'Green Valley Organics',
-    type: 'it'
   },
   {
     id: 'igwe-palace',

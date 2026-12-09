@@ -21,64 +21,64 @@ const Features = () => {
   const features = [
     {
       icon: <Zap className="w-8 h-8" />,
-      title: 'Innovation First',
-      description: 'Cutting-edge solutions that drive your business forward',
+      title: 'Modern Tools',
+      description: 'We build websites and apps with current tools such as React and Node.js',
       image: '/images/others/ai-powered-development.png',
       color: 'from-blue-500 to-purple-600',
       bgColor: 'from-blue-50 to-purple-50'
     },
     {
       icon: <Shield className="w-8 h-8" />,
-      title: 'Security & Trust',
-      description: 'Robust security measures protecting your valuable data',
+      title: 'Your Data Stays Private',
+      description: 'Your details are only used for the work you ask us to do',
       image: '/images/others/cybersecurity.jpg',
       color: 'from-green-500 to-emerald-600',
       bgColor: 'from-green-50 to-emerald-50'
     },
     {
       icon: <Users className="w-8 h-8" />,
-      title: 'Expert Team',
-      description: 'Skilled professionals dedicated to your success',
+      title: 'Hands-On Team',
+      description: 'A small team that works on your project directly',
       image: '/images/others/scaling_remote_teams_in_africa.png',
       color: 'from-orange-500 to-red-600',
       bgColor: 'from-orange-50 to-red-50'
     },
     {
       icon: <Lightbulb className="w-8 h-8" />,
-      title: 'Smart Solutions',
-      description: 'Intelligent approaches to complex business challenges',
+      title: 'Practical Fixes',
+      description: 'We look for the simplest way to solve the problem you actually have',
       image: '/images/others/mobile-first.png',
       color: 'from-cyan-500 to-blue-600',
       bgColor: 'from-cyan-50 to-blue-50'
     },
     {
       icon: <TrendingUp className="w-8 h-8" />,
-      title: 'Growth Focused',
-      description: 'Strategies designed to scale your business sustainably',
+      title: 'Built to Grow',
+      description: 'Work is planned so it can be extended as your business grows',
       image: '/images/others/business-growth.png',
       color: 'from-purple-500 to-pink-600',
       bgColor: 'from-purple-50 to-pink-50'
     },
     {
       icon: <Globe className="w-8 h-8" />,
-      title: 'Global Reach',
-      description: 'Connecting African innovation with world-class standards',
+      title: 'Remote Friendly',
+      description: 'Based in Enugu, working with clients on site and remotely',
       image: '/images/others/african-tech..png',
       color: 'from-indigo-500 to-blue-600',
       bgColor: 'from-indigo-50 to-blue-50'
     },
     {
       icon: <Target className="w-8 h-8" />,
-      title: 'Digital Marketing',
-      description: 'Strategic marketing solutions to expand your reach',
+      title: 'Getting Found Online',
+      description: 'Help with your website, Google listing and social pages',
       image: '/images/others/digital-marketing..png',
       color: 'from-pink-500 to-rose-600',
       bgColor: 'from-pink-50 to-rose-50'
     },
     {
       icon: <Award className="w-8 h-8" />,
-      title: 'Custom Development',
-      description: 'Tailored software solutions for unique business needs',
+      title: 'Custom Websites and Tools',
+      description: 'Websites and simple business tools built around how you work',
       image: '/images/others/earn-to-code.png',
       color: 'from-teal-500 to-cyan-600',
       bgColor: 'from-teal-50 to-cyan-50'
@@ -97,8 +97,8 @@ const Features = () => {
             Why Choose CEOTR Ltd?
           </h2>
           <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
-            We combine innovation, expertise, and dedication to deliver exceptional results
-            that drive your business success in today's competitive landscape.
+            What you can expect when you work with us: a clear quote, regular updates, and
+            someone you can call.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ const Features = () => {
         <div className="mt-16 text-center">
           <div className="bg-gradient-to-r from-neutral-900 to-neutral-800 text-white rounded-2xl p-8 md:p-12 shadow-xl">
             <h3 className="text-2xl md:text-3xl font-bold mb-4">
-              Ready to Transform Your Business?
+              Ready to talk about your project?
             </h3>
             <p className="text-neutral-300 mb-8 text-lg max-w-2xl mx-auto">
               Tell us what you need: IT support, a website, an automation or a business tool.
@@ -139,13 +139,13 @@ const Features = () => {
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                 className="btn-glass"
               >
-                Start Your Journey
+                Contact Us
               </button>
               <button
                 onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
                 className="bg-white text-neutral-900 font-semibold px-6 py-3 rounded-lg hover:bg-neutral-100 transition-colors"
               >
-                View Case Studies
+                View Our Work
               </button>
             </div>
           </div>

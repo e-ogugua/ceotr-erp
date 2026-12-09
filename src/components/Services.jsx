@@ -28,7 +28,7 @@ import { CurrencyContext } from '../context/CurrencyContext';
 import { DEMO_SERVICES, DEMO_TESTIMONIALS, SHOW_TESTIMONIALS } from '../data/demoServices';
 import BookingModal from './BookingModal';
 import QuoteModal from './QuoteModal';
-import AnalyticsDashboard from './AnalyticsDashboard';
+import ContactWidget from './ContactWidget';
 
 const Services = memo(() => {
   const { currentCurrency } = useContext(CurrencyContext);
@@ -65,8 +65,7 @@ const Services = memo(() => {
     <>
       <section id="services" className="py-16 md:py-24 bg-gradient-to-br from-neutral-50 via-white to-primary-50/30">
         <div className="container-enhanced">
-          {/* Analytics Dashboard */}
-          <AnalyticsDashboard />
+          <ContactWidget />
 
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-semibold mb-4 animate-slide-in">

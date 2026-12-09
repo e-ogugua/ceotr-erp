@@ -55,7 +55,7 @@ const Footer = () => {
                 href={COMPANY_INFO.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-primary-400 transition-colors"
+                className="inline-flex items-center min-h-[44px] text-neutral-400 hover:text-primary-400 transition-colors"
               >
                 <span className="text-sm font-medium">LinkedIn</span>
               </a>
@@ -63,7 +63,7 @@ const Footer = () => {
                 href={COMPANY_INFO.socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-primary-400 transition-colors"
+                className="inline-flex items-center min-h-[44px] text-neutral-400 hover:text-primary-400 transition-colors"
               >
                 <span className="text-sm font-medium">Instagram</span>
               </a>
@@ -71,7 +71,7 @@ const Footer = () => {
                 href={COMPANY_INFO.socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-primary-400 transition-colors"
+                className="inline-flex items-center min-h-[44px] text-neutral-400 hover:text-primary-400 transition-colors"
               >
                 <span className="text-sm font-medium">Facebook</span>
               </a>
@@ -79,7 +79,7 @@ const Footer = () => {
                 href={COMPANY_INFO.socialLinks.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-primary-400 transition-colors"
+                className="inline-flex items-center min-h-[44px] text-neutral-400 hover:text-primary-400 transition-colors"
               >
                 <span className="text-sm font-medium">Twitter</span>
               </a>
