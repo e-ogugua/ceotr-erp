@@ -187,15 +187,15 @@ export const DEMO_PROJECTS = [
   },
   {
     id: 'emmanuel-os-apps',
-    title: 'EmmanuelOS – My Journey to 1,000 Apps and 10,000 Hours',
-    description: 'A personal development project documenting the journey of building 1,000 applications and accumulating 10,000 hours of coding experience, showcasing skills across multiple technologies and platforms.',
+    title: 'EmmanuelOS – My App Building Project',
+    description: 'A personal project where Emmanuel builds and publishes web apps to practise his skills and show his work. Some of the apps are shown here.',
     image: '/images/portfolio/EmmanuelOSApps1.png',
     gallery: [
       '/images/portfolio/EmmanuelOSApps1.png',
       '/images/portfolio/EmmanuelOSApps2.png',
       '/images/portfolio/EmmanuelOSApps3.png'
     ],
-    technologies: ['Full-Stack Development', 'Mobile Apps', 'Web Applications', 'Cloud Computing'],
+    technologies: ['Web Applications', 'React', 'Next.js'],
     completionDate: '2025',
     client: 'Personal Project',
     type: 'software'
@@ -252,6 +252,7 @@ export const COMPANY_INFO = {
   headquarters: 'Enugu, Nigeria',
   phone: ['+234 806 450 8595', '+234 806 900 9116'],
   email: ['ceotrlimited@gmail.com'],
+  quotePhone: { display: '0812 239 4397', tel: '+2348122394397' },
   businessHours: 'Mon–Fri, 9:00 AM – 6:00 PM',
   socialLinks: {
     // No verified CEOTR company page on LinkedIn yet; link to the Executive Director's profile instead.
