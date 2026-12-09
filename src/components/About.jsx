@@ -19,29 +19,30 @@ import { COMPANY_INFO, DEMO_TEAM } from '../data/demoServices';
 
 const About = memo(() => {
   // Memoized stats array to prevent recreation on every render
+  // Only facts we can stand behind. Add client/project counts here once they are verified.
   const stats = useMemo(() => [
-    {
-      icon: <Building size={32} />,
-      number: '50+',
-      label: 'Projects Completed',
-      color: 'text-blue-600'
-    },
-    {
-      icon: <Users size={32} />,
-      number: '25+',
-      label: 'Team Members',
-      color: 'text-green-600'
-    },
     {
       icon: <Award size={32} />,
       number: '10+',
-      label: 'Years Experience',
+      label: 'Years in Business',
       color: 'text-purple-600'
     },
     {
-      icon: <Target size={32} />,
-      number: '100%',
-      label: 'Client Satisfaction',
+      icon: <Server size={32} />,
+      number: 'IT',
+      label: 'Support, Websites & Automation',
+      color: 'text-blue-600'
+    },
+    {
+      icon: <Building size={32} />,
+      number: 'Build',
+      label: 'Construction & Contracting',
+      color: 'text-green-600'
+    },
+    {
+      icon: <MapPin size={32} />,
+      number: 'NG',
+      label: 'Enugu-based, serving clients remotely',
       color: 'text-orange-600'
     }
   ], []);

@@ -220,7 +220,7 @@ export const DEMO_TEAM = [
     id: 'emmanuel-ogugua',
     name: 'Chukwuka Emmanuel Ogugua',
     position: 'Executive Director',
-    bio: 'Emmanuel is an IT enthusiast, entrepreneur, and farmer with over a decade of experience in contracting, technology, and business development. He founded CEOTR Ltd to merge smart business strategies with solid execution.',
+    bio: 'Emmanuel is an IT enthusiast, entrepreneur, and farmer with over a decade of experience in contracting, technology, and business development. He co-founded CEOTR Ltd to merge smart business strategies with solid execution.',
     photo: '/images/team/shortAboutSideimage1.png',
     linkedin: 'https://linkedin.com/in/emmanuelogugua'
   },
@@ -233,6 +233,10 @@ export const DEMO_TEAM = [
     linkedin: 'https://linkedin.com/in/chideraogugua'
   }
 ];
+
+// Placeholder testimonials. They are NOT shown on the site (see SHOW_TESTIMONIALS in Services.jsx).
+// Replace with real, client-approved quotes before turning the section back on.
+export const SHOW_TESTIMONIALS = false;
 
 export const DEMO_TESTIMONIALS = [
   {
@@ -263,7 +267,8 @@ export const COMPANY_INFO = {
   email: ['ceotrlimited@gmail.com'],
   businessHours: 'Mon–Fri, 9:00 AM – 6:00 PM',
   socialLinks: {
-    linkedin: 'https://linkedin.com/company/ceotr',
+    // No verified CEOTR company page on LinkedIn yet; link to the Executive Director's profile instead.
+    linkedin: 'https://www.linkedin.com/in/emmanuelogugua',
     instagram: 'https://instagram.com/ceotr_ltd',
     facebook: 'https://facebook.com/CeotrLtd',
     twitter: 'https://twitter.com/CeotrLtd'
