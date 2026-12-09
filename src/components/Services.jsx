@@ -25,7 +25,7 @@
 import React, { useState, useContext, useMemo, useCallback, memo } from 'react';
 import { Building, Server, Code, Briefcase, ArrowRight, Star, CheckCircle, Phone, Calendar } from 'lucide-react';
 import { CurrencyContext } from '../context/CurrencyContext';
-import { DEMO_SERVICES, DEMO_TESTIMONIALS } from '../data/demoServices';
+import { DEMO_SERVICES, DEMO_TESTIMONIALS, SHOW_TESTIMONIALS } from '../data/demoServices';
 import BookingModal from './BookingModal';
 import QuoteModal from './QuoteModal';
 import AnalyticsDashboard from './AnalyticsDashboard';
@@ -172,7 +172,8 @@ const Services = memo(() => {
             })}
           </div>
 
-          {/* Enhanced Testimonials Section */}
+          {/* Enhanced Testimonials Section (hidden until real client quotes are added) */}
+          {SHOW_TESTIMONIALS && (
           <div className="mt-20 pt-16 border-t border-neutral-200">
             <div className="text-center mb-12">
               <h3 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -216,6 +217,7 @@ const Services = memo(() => {
               ))}
             </div>
           </div>
+          )}
 
           {/* Call to Action */}
           <div className="text-center mt-16">
@@ -224,8 +226,8 @@ const Services = memo(() => {
                 Ready to Get Started?
               </h3>
               <p className="text-primary-100 mb-8 text-lg max-w-2xl mx-auto">
-                Join hundreds of satisfied clients who trust CEOTR Ltd for their
-                construction, technology, and business development needs.
+                Talk to us about your construction, technology or business
+                development project and get a clear, written quote.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ceotr-ltd-erp-suite.vercel.app/sitemap.xml

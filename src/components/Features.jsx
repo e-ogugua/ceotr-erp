@@ -127,27 +127,12 @@ const Features = () => {
         {/* Bottom CTA Section */}
         <div className="mt-16 text-center">
           <div className="bg-gradient-to-r from-neutral-900 to-neutral-800 text-white rounded-2xl p-8 md:p-12 shadow-xl">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-primary-400 mb-2">500+</div>
-                <div className="text-primary-200">Happy Clients</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-accent-400 mb-2">10+</div>
-                <div className="text-accent-200">Years Experience</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-2">99%</div>
-                <div className="text-green-200">Success Rate</div>
-              </div>
-            </div>
-
             <h3 className="text-2xl md:text-3xl font-bold mb-4">
               Ready to Transform Your Business?
             </h3>
             <p className="text-neutral-300 mb-8 text-lg max-w-2xl mx-auto">
-              Join hundreds of successful businesses that trust CEOTR Ltd for their
-              digital transformation and growth strategies.
+              Tell us what you need: IT support, a website, an automation or a business tool.
+              We will scope it with you and give you a clear quote.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
