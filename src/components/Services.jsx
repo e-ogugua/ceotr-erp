@@ -108,7 +108,7 @@ const Services = memo(() => {
                       }}
                     />
                     <div className="gradient-overlay"></div>
-                    <a href="#contact" className="price-badge">
+                    <a href="#contact" className="price-badge before:absolute before:-inset-y-2 before:-inset-x-1 before:content-['']">
                       Message us for a quote
                     </a>
                   </div>
