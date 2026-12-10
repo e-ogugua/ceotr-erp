@@ -58,14 +58,14 @@ const About = memo(() => {
     {
       icon: <Server className="w-8 h-8" />,
       title: 'IT Solutions',
-      description: 'Technology services and digital transformation',
-      features: ['Custom software', 'System integration', 'Cloud migration']
+      description: 'IT support, websites and business software',
+      features: ['Custom software', 'IT support', 'Data backup']
     },
     {
       icon: <Briefcase className="w-8 h-8" />,
       title: 'Business Consulting',
       description: 'Strategic planning and business development',
-      features: ['Market analysis', 'Financial modeling', 'Process optimization']
+      features: ['Business planning', 'Market research', 'Process improvement']
     },
     {
       icon: <Code className="w-8 h-8" />,
@@ -79,8 +79,8 @@ const About = memo(() => {
   const values = useMemo(() => [
     {
       icon: <Award className="w-6 h-6" />,
-      title: 'Excellence',
-      description: 'We deliver superior quality in every project'
+      title: 'Quality',
+      description: 'We check our work before we hand it over'
     },
     {
       icon: <Users className="w-6 h-6" />,
@@ -89,8 +89,8 @@ const About = memo(() => {
     },
     {
       icon: <Target className="w-6 h-6" />,
-      title: 'Innovation',
-      description: 'Embracing cutting-edge solutions'
+      title: 'Practicality',
+      description: 'We pick tools that fit the job and your budget'
     }
   ], []);
 
@@ -102,8 +102,8 @@ const About = memo(() => {
             About {COMPANY_INFO.name}
           </h2>
           <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
-            {COMPANY_INFO.fullName} is a leading provider of professional services,
-            specializing in construction, IT solutions, business consulting, and software development.
+            {COMPANY_INFO.fullName} is an Enugu-based company working in construction,
+            IT support, business consulting, and software development.
           </p>
         </div>
 
@@ -131,13 +131,12 @@ const About = memo(() => {
             </h3>
             <p className="text-neutral-600 leading-relaxed">
               Founded in {COMPANY_INFO.founded} with a vision to bridge the gap between traditional business practices
-              and modern technological solutions, {COMPANY_INFO.name} has grown into a trusted partner
-              for businesses across various industries in {COMPANY_INFO.headquarters.split(',')[1]}.
+              and modern technological solutions, {COMPANY_INFO.name} works with businesses and organisations
+              across {COMPANY_INFO.headquarters.split(',')[1]}.
             </p>
             <p className="text-neutral-600 leading-relaxed">
-              Our mission is to deliver exceptional professional services that exceed client expectations while
-              maintaining the highest standards of quality, innovation, and integrity. We are committed to
-              building lasting relationships through transparent communication and reliable project delivery.
+              We aim to do good work, keep clients informed, and deliver on time. We explain the cost
+              up front and keep in touch until the job is done.
             </p>
 
             {/* Values */}
@@ -260,7 +259,7 @@ const About = memo(() => {
                     href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center text-primary-600 hover:text-primary-700 text-sm font-medium transition-colors"
+                    className="inline-flex items-center min-h-[44px] text-primary-600 hover:text-primary-700 text-sm font-medium transition-colors"
                   >
                     LinkedIn Profile →
                   </a>

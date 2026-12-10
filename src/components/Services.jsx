@@ -22,16 +22,14 @@
  *
  * @returns {JSX.Element} The services catalog component
  */
-import React, { useState, useContext, useMemo, useCallback, memo } from 'react';
+import React, { useState, useMemo, useCallback, memo } from 'react';
 import { Building, Server, Code, Briefcase, ArrowRight, Star, CheckCircle, Phone, Calendar } from 'lucide-react';
-import { CurrencyContext } from '../context/CurrencyContext';
-import { DEMO_SERVICES, DEMO_TESTIMONIALS, SHOW_TESTIMONIALS } from '../data/demoServices';
+import { DEMO_SERVICES, DEMO_TESTIMONIALS, SHOW_TESTIMONIALS, COMPANY_INFO } from '../data/demoServices';
 import BookingModal from './BookingModal';
 import QuoteModal from './QuoteModal';
-import AnalyticsDashboard from './AnalyticsDashboard';
+import ContactWidget from './ContactWidget';
 
 const Services = memo(() => {
-  const { currentCurrency } = useContext(CurrencyContext);
   const [selectedService, setSelectedService] = useState(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -65,8 +63,7 @@ const Services = memo(() => {
     <>
       <section id="services" className="py-16 md:py-24 bg-gradient-to-br from-neutral-50 via-white to-primary-50/30">
         <div className="container-enhanced">
-          {/* Analytics Dashboard */}
-          <AnalyticsDashboard />
+          <ContactWidget />
 
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-semibold mb-4 animate-slide-in">
@@ -111,9 +108,9 @@ const Services = memo(() => {
                       }}
                     />
                     <div className="gradient-overlay"></div>
-                    <div className="price-badge">
-                      From {service.priceRanges[currentCurrency]}
-                    </div>
+                    <a href="#contact" className="price-badge before:absolute before:-inset-y-2 before:-inset-x-1 before:content-['']">
+                      Message us for a quote
+                    </a>
                   </div>
 
                   {/* Service Content */}
@@ -161,11 +158,21 @@ const Services = memo(() => {
                       </button>
                       <button
                         onClick={() => handleRequestQuote(service)}
+                        aria-label="Open the quote form"
                         className="px-4 py-3 bg-white border-2 border-primary-200 text-primary-600 rounded-lg font-medium hover:bg-primary-50 transition-all duration-300 flex items-center justify-center"
                       >
                         <Phone size={18} />
                       </button>
                     </div>
+                    <p className="mt-4 text-sm text-neutral-600 text-center">
+                      Prefer a call?{' '}
+                      <a
+                        href={`tel:${COMPANY_INFO.quotePhone.tel}`}
+                        className="inline-flex items-center min-h-[44px] text-primary-600 font-medium hover:underline"
+                      >
+                        {COMPANY_INFO.quotePhone.display}
+                      </a>
+                    </p>
                   </div>
                 </div>
               );

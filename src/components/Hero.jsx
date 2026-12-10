@@ -45,9 +45,9 @@ const Hero = memo(() => {
 
   // Memoized features array to prevent recreation on every render
   const features = useMemo(() => [
-    { icon: <CheckCircle size={20} />, text: 'Professional Excellence' },
-    { icon: <Star size={20} />, text: 'Quality Assured' },
-    { icon: <Award size={20} />, text: 'Industry Leaders' }
+    { icon: <CheckCircle size={20} />, text: 'Founded in 2015' },
+    { icon: <Star size={20} />, text: 'Construction and IT' },
+    { icon: <Award size={20} />, text: 'Clear written quotes' }
   ], []);
 
   // Memoized scroll handlers to prevent recreation on every render
@@ -107,9 +107,9 @@ const Hero = memo(() => {
             </h1>
 
             <p className="text-lg md:text-xl text-neutral-600 mb-8 leading-relaxed max-w-2xl text-shadow">
-              {COMPANY_INFO.fullName} delivers comprehensive professional services across
-              construction, IT solutions, business consulting, and software development.
-              We transform visions into reality with expertise and dedication.
+              {COMPANY_INFO.fullName} is an Enugu-based company working in construction,
+              IT support, business consulting, and software development. Tell us what you
+              need and we will send you a clear quote.
             </p>
 
             {/* Enhanced Feature Pills */}
@@ -133,7 +133,7 @@ const Hero = memo(() => {
               </button>
               <button
                 onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn-glass"
+                className="btn-outline inline-flex items-center justify-center"
               >
                 <Zap size={20} className="mr-2" />
                 View Our Work
@@ -144,7 +144,7 @@ const Hero = memo(() => {
             <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-8 text-sm text-neutral-600">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                <span>Trusted by 500+ clients</span>
+                <span>Enugu-based, serving clients remotely</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
@@ -152,7 +152,7 @@ const Hero = memo(() => {
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-                <span>24/7 support available</span>
+                <span>Quotes before work starts</span>
               </div>
             </div>
           </div>
@@ -183,8 +183,8 @@ const Hero = memo(() => {
                 </div>
 
                 <div className="mt-6 text-center">
-                  <div className="text-2xl font-bold text-neutral-800 mb-2">₦2.5M+</div>
-                  <div className="text-sm text-neutral-600">Average project value</div>
+                  <div className="text-2xl font-bold text-neutral-800 mb-2">Since 2015</div>
+                  <div className="text-sm text-neutral-600">Enugu, Nigeria</div>
                 </div>
               </div>
 

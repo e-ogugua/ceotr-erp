@@ -20,7 +20,7 @@ export const DEMO_SERVICES = [
   {
     id: 'general-contracting',
     title: 'General Contracting',
-    description: 'CEOTR Ltd delivers top-quality construction and contracting services with a focus on durability, efficiency, and transparency. From residential builds to commercial projects, we integrate modern methods with practical expertise to ensure timely and cost-effective execution. Our contracting team is committed to meeting client specifications while upholding industry standards.',
+    description: 'CEOTR Ltd handles construction and contracting work, from residential builds to commercial projects. We plan the job, supervise the work on site, and keep you updated on cost and progress until it is handed over.',
     icon: 'Building',
     priceRanges: {
       NGN: getPriceRange(10000000, 500000000),
@@ -39,7 +39,7 @@ export const DEMO_SERVICES = [
   {
     id: 'it-solutions',
     title: 'IT Solutions',
-    description: 'Our IT services help businesses streamline operations, secure data, and harness digital transformation. CEOTR Ltd provides software development, system integration, and IT support tailored to each client\'s unique challenges. We bridge the gap between technology and business goals.',
+    description: 'We help businesses with day-to-day IT: computers and software setup, websites, business tools and data backup. Tell us what is not working and we will suggest the simplest fix.',
     icon: 'Server',
     priceRanges: {
       NGN: getPriceRange(1500000, 50000000),
@@ -50,15 +50,15 @@ export const DEMO_SERVICES = [
       'Custom software and web apps',
       'ERP and business management solutions',
       'IT support and maintenance',
-      'Data security and backup systems',
-      'Cloud migration and integration'
+      'Data backup setup',
+      'Website hosting and setup'
     ],
     image: '/images/services/it-services.png'
   },
   {
     id: 'business-consulting',
     title: 'Business Development & Consulting',
-    description: 'We partner with entrepreneurs and organizations to design strategies that fuel growth and sustainability. Our consulting covers finance, operations, branding, and market entry. CEOTR Ltd helps businesses sharpen their edge and execute with clarity.',
+    description: 'We work with small businesses and organisations on planning, operations and branding. We help you decide what to do next and put a simple plan in writing.',
     icon: 'Briefcase',
     priceRanges: {
       NGN: getPriceRange(500000, 20000000),
@@ -69,7 +69,7 @@ export const DEMO_SERVICES = [
       'Strategic business planning',
       'Market analysis and entry strategy',
       'Branding and positioning',
-      'Financial modeling and advisory',
+      'Budgeting and planning support',
       'Process optimization'
     ],
     image: '/images/services/adminServices.PNG'
@@ -156,19 +156,6 @@ export const DEMO_PROJECTS = [
     type: 'construction'
   },
   {
-    id: 'organic-farm-project',
-    title: 'Organic Farm Technology Integration',
-    description: 'Implemented modern farming technology and sustainable practices for an organic farm operation.',
-    image: '/images/portfolio/organicFarm.webp',
-    gallery: [
-      '/images/portfolio/organicFarm.webp'
-    ],
-    technologies: ['AgriTech', 'Sustainable Farming', 'IoT Monitoring'],
-    completionDate: '2024',
-    client: 'Green Valley Organics',
-    type: 'it'
-  },
-  {
     id: 'igwe-palace',
     title: 'Construction and Beautification of the Igwe Nneyi\'s Palace, Umueri',
     description: 'Comprehensive construction and beautification project for the historic Igwe Nneyi\'s Palace, preserving cultural heritage while incorporating modern amenities and infrastructure.',
@@ -200,15 +187,15 @@ export const DEMO_PROJECTS = [
   },
   {
     id: 'emmanuel-os-apps',
-    title: 'EmmanuelOS – My Journey to 1,000 Apps and 10,000 Hours',
-    description: 'A personal development project documenting the journey of building 1,000 applications and accumulating 10,000 hours of coding experience, showcasing skills across multiple technologies and platforms.',
+    title: 'EmmanuelOS – My App Building Project',
+    description: 'A personal project where Emmanuel builds and publishes web apps to practise his skills and show his work. Some of the apps are shown here.',
     image: '/images/portfolio/EmmanuelOSApps1.png',
     gallery: [
       '/images/portfolio/EmmanuelOSApps1.png',
       '/images/portfolio/EmmanuelOSApps2.png',
       '/images/portfolio/EmmanuelOSApps3.png'
     ],
-    technologies: ['Full-Stack Development', 'Mobile Apps', 'Web Applications', 'Cloud Computing'],
+    technologies: ['Web Applications', 'React', 'Next.js'],
     completionDate: '2025',
     client: 'Personal Project',
     type: 'software'
@@ -265,6 +252,7 @@ export const COMPANY_INFO = {
   headquarters: 'Enugu, Nigeria',
   phone: ['+234 806 450 8595', '+234 806 900 9116'],
   email: ['ceotrlimited@gmail.com'],
+  quotePhone: { display: '0812 239 4397', tel: '+2348122394397' },
   businessHours: 'Mon–Fri, 9:00 AM – 6:00 PM',
   socialLinks: {
     // No verified CEOTR company page on LinkedIn yet; link to the Executive Director's profile instead.

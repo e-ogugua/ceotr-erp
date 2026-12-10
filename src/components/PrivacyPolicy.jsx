@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => window.history.back()}
-              className="flex items-center gap-2 text-neutral-600 hover:text-primary-600 transition-colors duration-300"
+              className="flex items-center gap-2 min-h-[44px] text-neutral-600 hover:text-primary-600 transition-colors duration-300"
             >
               <ArrowLeft size={20} />
               <span>Back</span>

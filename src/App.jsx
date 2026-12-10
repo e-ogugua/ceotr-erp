@@ -15,7 +15,7 @@
  * @returns {JSX.Element} The main application with routing and context providers
  */
 import React, { Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { CurrencyProvider } from './context/CurrencyContext'
 import ErrorBoundary from './components/ErrorBoundary'
 
@@ -39,6 +39,10 @@ const Profile = React.lazy(() => import('./components/Profile'))
 const PrivacyPolicy = React.lazy(() => import('./components/PrivacyPolicy'))
 const TermsOfService = React.lazy(() => import('./components/TermsOfService'))
 const CookiePolicy = React.lazy(() => import('./components/CookiePolicy'))
+
+// The dashboard, leads, invoices and profile pages use sample data, so they are hidden from visitors.
+// Set VITE_SHOW_DEMO_PAGES=true in a local .env file to open them while developing.
+const SHOW_DEMO_PAGES = import.meta.env.VITE_SHOW_DEMO_PAGES === 'true'
 
 // Loading component for Suspense fallback
 const LoadingSpinner = () => (
@@ -67,10 +71,22 @@ function App() {
                 <Footer />
               </div>
             } />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/leads" element={<Leads />} />
-            <Route path="/invoices" element={<Invoices />} />
-            <Route path="/profile" element={<Profile />} />
+            {SHOW_DEMO_PAGES ? (
+              <>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/leads" element={<Leads />} />
+                <Route path="/invoices" element={<Invoices />} />
+                <Route path="/profile" element={<Profile />} />
+              </>
+            ) : (
+              <>
+                <Route path="/dashboard" element={<Navigate to="/" replace />} />
+                <Route path="/leads" element={<Navigate to="/" replace />} />
+                <Route path="/invoices" element={<Navigate to="/" replace />} />
+                <Route path="/profile" element={<Navigate to="/" replace />} />
+              </>
+            )}
+            <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/cookie-policy" element={<CookiePolicy />} />
