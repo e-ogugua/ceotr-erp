@@ -101,4 +101,7 @@ export default async (req, res) => {
         `<h2>New Newsletter Subscription</h2><p><strong>Email:</strong> ${email}</p><p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>`
       );
     }
+  } else {
+    res.status(404).json({ success: false, message: 'Not found' });
+  }
 };
