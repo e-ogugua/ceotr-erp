@@ -6,4 +6,6 @@ public/.DS_Store
 public/images/.DS_Store
 # Environment variables
 .env
+data/enquiries.json
+data/commerce.json
 public/images/logo/.DS_Store
