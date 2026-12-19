@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
+import { validateEnquiry } from './validate.js';
 
 // Load environment variables
 dotenv.config();
@@ -49,6 +50,11 @@ export default async (req, res) => {
       );
     }
   } else if (req.method === 'POST' && req.url === '/api/mock/quote') {
+    const errors = validateEnquiry(req.body, ['name', 'email', 'service']);
+    if (errors.length) {
+      res.status(400).json({ success: false, message: 'Quote request is incomplete', errors });
+      return;
+    }
     const { name, email, service } = req.body;
     res.status(200).json({
       success: true,

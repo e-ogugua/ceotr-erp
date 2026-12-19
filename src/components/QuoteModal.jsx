@@ -15,6 +15,7 @@ const QuoteModal = ({ isOpen, onClose, service }) => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   if (!isOpen) return null;
 
@@ -29,6 +30,7 @@ const QuoteModal = ({ isOpen, onClose, service }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError('');
 
     // Mock API call
     try {
@@ -44,6 +46,12 @@ const QuoteModal = ({ isOpen, onClose, service }) => {
           timestamp: new Date().toISOString()
         }),
       });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({}));
+        setSubmitError(payload.message || 'The quote request could not be sent.');
+        return;
+      }
 
       if (response.ok) {
         console.log('Quote request submitted:', {
@@ -122,6 +130,7 @@ const QuoteModal = ({ isOpen, onClose, service }) => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+            {submitError && <p className="text-sm text-red-700" role="alert">{submitError}</p>}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-neutral-700 mb-2">
