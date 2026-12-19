@@ -19,6 +19,8 @@ Commercial records live behind the same admin token:
 - `POST /api/commerce/recurring`
 - `GET /api/commerce` for the stored records and a totals report
 
-A second invoice for the same quotation returns 409. PDF text is a development document and is not a demand for payment.
+A second invoice for the same quotation returns 409. Invoice status moves draft to sent, then sent to paid or overdue. A paid or cancelled invoice cannot move again. PDF text is a development document and is not a demand for payment.
+
+The local demonstration screen is `/commerce`. Start the API with `CEOTR_ADMIN_TOKEN` set, then start Vite. The token is typed on that screen and is not stored in the page source. Draft quotations and invoices stay in `data/commerce.json`. PDF files are development documents.
 
 This is a development workflow. It is not deployed. No payments were enabled. The file store is not a shared production database. Email stays off unless `CEOTR_SEND_EMAIL=1`.

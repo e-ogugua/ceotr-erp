@@ -131,10 +131,21 @@ export function createInvoice(data, body) {
   return { invoice };
 }
 
+const NEXT_STATUS = {
+  draft: new Set(["sent", "cancelled"]),
+  sent: new Set(["paid", "overdue", "cancelled"]),
+  overdue: new Set(["paid", "cancelled"]),
+  paid: new Set(),
+  cancelled: new Set(),
+};
+
 export function setInvoiceStatus(data, number, status) {
   if (!INVOICE_STATUSES.has(status)) return { errors: ["status is not allowed"] };
   const invoice = data.invoices.find((row) => row.number === number);
   if (!invoice) return { errors: ["invoice is unknown"] };
+  if (!NEXT_STATUS[invoice.status]?.has(status)) {
+    return { errors: [`invoice cannot move from ${invoice.status} to ${status}`] };
+  }
   invoice.status = status;
   audit(data, "invoice.status", `${number} ${status}`);
   return { invoice };

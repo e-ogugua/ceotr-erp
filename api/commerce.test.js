@@ -37,8 +37,12 @@ test("quotation totals, duplicate invoices, and server validation", () => {
   const second = createInvoice(data, { quotationNumber: quotation.number });
   assert.equal(first.invoice.number.startsWith("INV-"), true);
   assert.ok(second.errors.length);
+  const skipped = setInvoiceStatus(data, first.invoice.number, "paid");
+  assert.ok(skipped.errors.length);
+  assert.equal(setInvoiceStatus(data, first.invoice.number, "sent").invoice.status, "sent");
   const paid = setInvoiceStatus(data, first.invoice.number, "paid");
   assert.equal(paid.invoice.status, "paid");
+  assert.ok(setInvoiceStatus(data, first.invoice.number, "draft").errors.length);
   writeCommerce(data);
   const loaded = readCommerce();
   assert.equal(report(loaded).paidInvoices, 1);

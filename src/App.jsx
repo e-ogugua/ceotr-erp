@@ -15,6 +15,7 @@ import CookiePolicy from './components/CookiePolicy'
 import Dashboard from './components/Dashboard'
 import Leads from './components/Leads'
 import Invoices from './components/Invoices'
+import Commerce from './components/Commerce'
 import Profile from './components/Profile'
 
 function App() {
@@ -67,6 +68,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/leads" element={<Leads />} />
         <Route path="/invoices" element={<Invoices />} />
+        <Route path="/commerce" element={<Commerce />} />
         <Route path="/profile" element={<Profile />} />
       </Routes>
     </CurrencyProvider>
