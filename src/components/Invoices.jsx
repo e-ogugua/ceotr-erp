@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Plus, Search, Filter, Edit, Trash2, Eye, Download, FileText } from 'lucide-react';
 
 const Invoices = () => {
-  const [invoices, setInvoices] = useState([
+  const [invoices] = useState([
     { id: 'INV-001', client: 'Jesus Power Arena Ministry', amount: 5000000, status: 'Paid', date: '2024-01-15', dueDate: '2024-02-15', description: 'Construction services' },
     { id: 'INV-002', client: 'Roka Family Business', amount: 2500000, status: 'Pending', date: '2024-01-10', dueDate: '2024-02-10', description: 'Rebranding services' },
     { id: 'INV-003', client: 'PoshPOULE Farms', amount: 8000000, status: 'Overdue', date: '2023-12-01', dueDate: '2024-01-01', description: 'Farm expansion' }

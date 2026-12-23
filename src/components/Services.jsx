@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext } from 'react';
 import { Building, Server, Code, Briefcase, ArrowRight, Star, CheckCircle, Phone, Calendar } from 'lucide-react';
 import { CurrencyContext } from '../context/CurrencyContext';
 import { DEMO_SERVICES, DEMO_TESTIMONIALS } from '../data/demoServices';
@@ -57,7 +57,7 @@ const Services = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {DEMO_SERVICES.map((service, index) => {
+            {DEMO_SERVICES.map((service) => {
               const IconComponent = iconMap[service.icon] || Building;
 
               return (
@@ -153,7 +153,7 @@ const Services = () => {
                 What Our Clients Say
               </h3>
               <p className="text-neutral-600 max-w-2xl mx-auto">
-                Don't just take our word for it. Here's what our satisfied clients have to say
+                Do not just take our word for it. Here is what our satisfied clients have to say
                 about our professional services and dedication to excellence.
               </p>
             </div>
@@ -167,7 +167,7 @@ const Services = () => {
                     ))}
                   </div>
                   <blockquote className="text-neutral-700 mb-6 italic leading-relaxed">
-                    "{testimonial.content}"
+                    {testimonial.content}
                   </blockquote>
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-full overflow-hidden bg-neutral-200 flex-shrink-0">

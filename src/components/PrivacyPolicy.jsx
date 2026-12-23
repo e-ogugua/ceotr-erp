@@ -1,5 +1,4 @@
-import React from 'react';
-import { ArrowLeft, Shield, FileText, Mail } from 'lucide-react';
+import { ArrowLeft, Shield, Mail } from 'lucide-react';
 import { COMPANY_INFO } from '../data/demoServices';
 
 const PrivacyPolicy = () => {

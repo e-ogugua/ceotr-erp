@@ -1,5 +1,5 @@
-import React, { useState, useContext } from 'react';
-import { Menu, X, Globe, ChevronDown, Home, Briefcase, FolderOpen, Users, FileText, Settings, BarChart3 } from 'lucide-react';
+import { useState, useContext } from 'react';
+import { Menu, X, Globe, ChevronDown, Briefcase, FolderOpen, Users, FileText } from 'lucide-react';
 import { CurrencyContext } from '../context/CurrencyContext';
 import { COMPANY_INFO } from '../data/demoServices';
 

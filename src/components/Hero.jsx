@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowRight, CheckCircle, Star, Award, Sparkles, Zap } from 'lucide-react';
 import { COMPANY_INFO } from '../data/demoServices';
 
@@ -16,7 +16,7 @@ const Hero = () => {
     }, 8000); // Change background every 8 seconds
 
     return () => clearInterval(interval);
-  }, []);
+  }, [heroBackgrounds.length]);
 
   const features = [
     { icon: <CheckCircle size={20} />, text: 'Professional Excellence' },

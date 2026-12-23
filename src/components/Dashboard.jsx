@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { BarChart3, Users, Package, DollarSign, TrendingUp, Calendar } from 'lucide-react';
 
 const Dashboard = () => {

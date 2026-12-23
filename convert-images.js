@@ -1,6 +1,3 @@
-const fs = require('fs');
-const path = require('path');
-
 // List of HEIC files to convert
 const heicFiles = [
   'public/images/portfolio/JepliggomProject.HEIC',

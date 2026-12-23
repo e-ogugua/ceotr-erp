@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Plus, Search, Filter, Edit, Trash2, Phone, Mail, User } from 'lucide-react';
 
 const Leads = () => {
-  const [leads, setLeads] = useState([
+  const [leads] = useState([
     { id: 1, name: 'TechCorp Solutions', contact: 'John Doe', email: 'john@techcorp.ng', phone: '+234 801 234 5678', status: 'New', source: 'Website', lastContact: '2024-01-15', notes: 'Interested in IT consulting' },
     { id: 2, name: 'BuildRight Construction', contact: 'Jane Smith', email: 'jane@buildright.ng', phone: '+234 802 345 6789', status: 'In Progress', source: 'Referral', lastContact: '2024-01-12', notes: 'Large construction project' },
     { id: 3, name: 'Green Valley Organics', contact: 'Mike Johnson', email: 'mike@greenvalley.ng', phone: '+234 803 456 7890', status: 'Qualified', source: 'Social Media', lastContact: '2024-01-10', notes: 'Organic farm tech integration' }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { TrendingUp, Users, Eye, Clock, MessageCircle, Phone } from 'lucide-react';
 
 const AnalyticsDashboard = () => {

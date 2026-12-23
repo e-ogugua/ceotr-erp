@@ -1,4 +1,3 @@
-import React from 'react';
 import { COMPANY_INFO } from '../data/demoServices';
 
 const Footer = () => {

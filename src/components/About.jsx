@@ -1,5 +1,4 @@
-import React from 'react';
-import { Award, Users, Target, Clock, Building, Briefcase, Server, Code, MapPin, Mail, Phone } from 'lucide-react';
+import { Award, Users, Target, Building, Briefcase, Server, Code, MapPin, Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO, DEMO_TEAM } from '../data/demoServices';
 
 const About = () => {

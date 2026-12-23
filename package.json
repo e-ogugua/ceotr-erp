@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api": "node scripts/local-api.mjs",
+    "test:api": "node --test api/validate.test.js api/store.test.js api/commerce.test.js"
   },
   "dependencies": {
     "dotenv": "^17.2.3",

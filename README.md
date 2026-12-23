@@ -13,7 +13,7 @@ A comprehensive, enterprise-grade web application for CEO Transnational Resource
 - **Multi-currency support** - ₦ (Nigerian Naira), $ (USD), £ (GBP)
 - **Service catalog** - Four comprehensive service offerings
 - **Interactive portfolio** - Project galleries with lightbox
-- **Booking & quote system** - Professional inquiry management
+- **Booking & quote system** - Professional inquiry management. The quote endpoint now rejects a missing name, email, or service. Invoices remain demo records. Payments are not enabled.
 - **Real-time analytics** - Business metrics dashboard
 - **Legal compliance** - GDPR, privacy policy, terms of service
 

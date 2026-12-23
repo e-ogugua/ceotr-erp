@@ -1,4 +1,3 @@
-import React from 'react';
 import { Zap, Shield, Users, Lightbulb, TrendingUp, Globe, ArrowRight, Star, Target, Award } from 'lucide-react';
 
 const Features = () => {
@@ -82,7 +81,7 @@ const Features = () => {
           </h2>
           <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
             We combine innovation, expertise, and dedication to deliver exceptional results
-            that drive your business success in today's competitive landscape.
+            that drive your business success in the current competitive landscape.
           </p>
         </div>
 
