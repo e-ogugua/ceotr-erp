@@ -1,6 +1,6 @@
-/** Development commercial records. File-backed. Not a live billing system. */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+/** Development commercial records. SQLite-backed. Not a live billing system. */
+import { join } from "node:path";
+import { nextCounter, openStore, readDocument, readLegacyJson, sqlitePath, withTransaction, writeDocument } from "./db.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CURRENCIES = new Set(["NGN", "USD", "GBP", "EUR"]);
@@ -26,18 +26,33 @@ export function emptyCommerce() {
   };
 }
 
-export function readCommerce() {
-  try {
-    return { ...emptyCommerce(), ...JSON.parse(readFileSync(commercePath(), "utf8")) };
-  } catch {
-    return emptyCommerce();
+function commerceDb() {
+  const configured = commercePath();
+  const store = openStore(sqlitePath(configured, "commerce.sqlite"));
+  const existing = readDocument(store, "commerce", null);
+  if (existing == null) {
+    const legacy = configured.endsWith(".json") ? readLegacyJson(configured) : null;
+    writeDocument(store, "commerce", legacy ? { ...emptyCommerce(), ...legacy } : emptyCommerce());
   }
+  return store;
+}
+
+export function readCommerce() {
+  return { ...emptyCommerce(), ...readDocument(commerceDb(), "commerce", emptyCommerce()) };
 }
 
 export function writeCommerce(data) {
-  const path = commercePath();
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(data, null, 2));
+  const store = commerceDb();
+  withTransaction(store, () => writeDocument(store, "commerce", data));
+}
+
+export function nextQuotationNumber(now = new Date()) {
+  const day = now.toISOString().slice(0, 10).replaceAll("-", "");
+  const store = commerceDb();
+  return withTransaction(store, () => {
+    const seq = nextCounter(store, `quotation-${day}`);
+    return `QT-${day}-${String(seq).padStart(4, "0")}`;
+  });
 }
 
 function audit(data, action, detail) {
@@ -93,7 +108,18 @@ export function createQuotation(data, body) {
   if (errors.length) return { errors };
   const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
   const tax = Math.round(subtotal * (body.taxRate / 100) * 100) / 100;
-  const number = `QT-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${String(data.quotations.length + 1).padStart(4, "0")}`;
+  const fingerprint = JSON.stringify({
+    customerId: customer.id,
+    currency: body.currency,
+    taxRate: body.taxRate,
+    lines: lines.map((line) => [line.catalogueId, line.quantity]),
+  });
+  const duplicate = data.quotations.find((row) => row.status !== "cancelled" && row.fingerprint === fingerprint);
+  if (duplicate) return { errors: ["An identical draft quotation already exists."], quotation: duplicate };
+  const number = body.number || nextQuotationNumber();
+  if (data.quotations.some((row) => row.number === number)) {
+    return { errors: ["Quotation number is already used."] };
+  }
   const quotation = {
     number,
     customerId: customer.id,
@@ -104,6 +130,7 @@ export function createQuotation(data, body) {
     tax,
     total: subtotal + tax,
     status: "draft",
+    fingerprint,
     createdAt: new Date().toISOString(),
   };
   data.quotations.push(quotation);

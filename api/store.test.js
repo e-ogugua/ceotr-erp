@@ -22,3 +22,14 @@ test('quote numbers increase and duplicates are found', () => {
   assert.equal(nextQuoteNumber(rows, new Date('2026-12-19T00:00:00Z')), 'QT-20261219-0002');
   assert.equal(findDuplicateQuote(rows, 'A@example.com', 'farm')?.quoteNumber, first);
 });
+
+test('quote allocation persists and rejects a duplicate request', async () => {
+  const { saveQuoteRequest } = await import('./store.js');
+  const dir = mkdtempSync(join(tmpdir(), 'ceotr-quote-'));
+  process.env.CEOTR_DATA_FILE = join(dir, 'enquiries.json');
+  const first = saveQuoteRequest({ name: 'Ada', email: 'ada@example.com', service: 'Farm' });
+  assert.match(first.saved.quoteNumber, /^QT-\d{8}-0001$/);
+  const again = saveQuoteRequest({ name: 'Ada', email: 'ADA@example.com', service: 'farm' });
+  assert.equal(again.duplicate.quoteNumber, first.saved.quoteNumber);
+  assert.equal(readEnquiries().length, 1);
+});

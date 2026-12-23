@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { User, Mail, Phone, Building, Save, LogOut, Shield } from 'lucide-react';
 
 const Profile = () => {

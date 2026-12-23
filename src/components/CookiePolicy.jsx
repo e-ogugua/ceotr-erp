@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft, Cookie, Settings, Info } from 'lucide-react';
 import { COMPANY_INFO } from '../data/demoServices';
 
@@ -174,7 +173,7 @@ const CookiePolicy = () => {
                     <div className="bg-primary-50 border border-primary-200 rounded-lg p-4">
                       <h4 className="font-semibold text-primary-800 mb-2">Cookie Consent</h4>
                       <p className="text-sm text-primary-700">
-                        When you first visit our website, you'll see a cookie consent banner where you can
+                        When you first visit our website, you will see a cookie consent banner where you can
                         choose which categories of cookies to allow. You can change these preferences at any time.
                       </p>
                     </div>
@@ -229,7 +228,7 @@ const CookiePolicy = () => {
                     <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                       <p className="text-sm text-amber-800">
                         <strong>Notification:</strong> Significant changes will be communicated through our website
-                        or by email to registered users. The "Last updated" date at the top of this page will be revised accordingly.
+                        or by email to registered users. The last-updated date at the top of this page will be revised accordingly.
                       </p>
                     </div>
                   </div>

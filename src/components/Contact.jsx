@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { COMPANY_INFO } from '../data/demoServices';
 
@@ -183,7 +183,7 @@ const Contact = () => {
                     Message Sent!
                   </h4>
                   <p className="text-neutral-600">
-                    Thank you for contacting us. We'll get back to you within 24 hours.
+                    Thank you for contacting us. We will get back to you within 24 hours.
                   </p>
                 </div>
               ) : (

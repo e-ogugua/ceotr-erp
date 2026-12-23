@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext } from 'react';
 import { X } from 'lucide-react';
 import { CurrencyContext } from '../context/CurrencyContext';
 
@@ -125,7 +125,7 @@ const QuoteModal = ({ isOpen, onClose, service }) => {
                 Quote Request Received!
               </h3>
               <p className="text-neutral-600">
-                Your request was received. We'll send you a tailored proposal soon.
+                Your request was saved. A proposal is not sent automatically from this demonstration.
               </p>
             </div>
           ) : (

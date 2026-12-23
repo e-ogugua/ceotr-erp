@@ -1,23 +1,29 @@
-/** Local enquiry store for development. Not a production database. */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+/** Local enquiry store. Records persist in SQLite. Not a hosted production database. */
+import { join } from "node:path";
+import { nextCounter, openStore, readDocument, readLegacyJson, sqlitePath, withTransaction, writeDocument } from "./db.js";
 
-function storePath() {
+function configuredPath() {
   return process.env.CEOTR_DATA_FILE || join(process.cwd(), "data", "enquiries.json");
 }
 
-export function readEnquiries() {
-  try {
-    return JSON.parse(readFileSync(storePath(), "utf8"));
-  } catch {
-    return [];
+function db() {
+  const path = sqlitePath(configuredPath(), "enquiries.sqlite");
+  const store = openStore(path);
+  const existing = readDocument(store, "enquiries", null);
+  if (existing == null) {
+    const legacy = configuredPath().endsWith(".json") ? readLegacyJson(configuredPath()) : null;
+    writeDocument(store, "enquiries", Array.isArray(legacy) ? legacy : []);
   }
+  return store;
+}
+
+export function readEnquiries() {
+  return readDocument(db(), "enquiries", []);
 }
 
 export function writeEnquiries(rows) {
-  const path = storePath();
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(rows, null, 2));
+  const store = db();
+  withTransaction(store, () => writeDocument(store, "enquiries", rows));
 }
 
 export function nextQuoteNumber(rows, now = new Date()) {
@@ -25,6 +31,15 @@ export function nextQuoteNumber(rows, now = new Date()) {
   const prefix = `QT-${day}-`;
   const seq = rows.filter((row) => String(row.quoteNumber || "").startsWith(prefix)).length + 1;
   return `${prefix}${String(seq).padStart(4, "0")}`;
+}
+
+export function allocateQuoteNumber(now = new Date()) {
+  const day = now.toISOString().slice(0, 10).replaceAll("-", "");
+  const store = db();
+  return withTransaction(store, () => {
+    const seq = nextCounter(store, `quote-${day}`);
+    return `QT-${day}-${String(seq).padStart(4, "0")}`;
+  });
 }
 
 export function findDuplicateQuote(rows, email, service) {
@@ -37,4 +52,20 @@ export function findDuplicateQuote(rows, email, service) {
       String(row.service || "").trim().toLowerCase() === needleService &&
       row.status !== "cancelled",
   );
+}
+
+export function saveQuoteRequest(entry) {
+  const store = db();
+  return withTransaction(store, () => {
+    const rows = readDocument(store, "enquiries", []);
+    const duplicate = findDuplicateQuote(rows, entry.email, entry.service);
+    if (duplicate) return { duplicate };
+    const day = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+    const seq = nextCounter(store, `quote-${day}`);
+    const quoteNumber = `QT-${day}-${String(seq).padStart(4, "0")}`;
+    const saved = { ...entry, kind: "quote", quoteNumber, status: "draft", createdAt: new Date().toISOString() };
+    rows.push(saved);
+    writeDocument(store, "enquiries", rows);
+    return { saved };
+  });
 }

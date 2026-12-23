@@ -2,7 +2,8 @@ import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 import { validateEnquiry } from './validate.js';
 import { escapeHtml } from './escape.js';
-import { findDuplicateQuote, nextQuoteNumber, readEnquiries, writeEnquiries } from './store.js';
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { readEnquiries, saveQuoteRequest, writeEnquiries } from './store.js';
 import {
   createCustomer,
   createInvoice,
@@ -47,6 +48,9 @@ async function sendEmail(to, subject, text, html) {
   if (process.env.CEOTR_SEND_EMAIL !== '1') {
     return { sent: false, skipped: true, reason: 'Email sending is disabled until CEOTR_SEND_EMAIL=1.' };
   }
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.ORDER_EMAIL_FROM) {
+    return { sent: false, skipped: false, reason: 'Email sending is enabled but SMTP_HOST, SMTP_USER, or ORDER_EMAIL_FROM is missing.' };
+  }
   if (!to) return { sent: false, skipped: true, reason: 'No recipient.' };
   try {
     await transporter.sendMail({
@@ -66,7 +70,16 @@ function adminAllowed(req) {
   const expected = process.env.CEOTR_ADMIN_TOKEN;
   if (!expected) return false;
   const header = req.headers?.authorization || req.headers?.Authorization || '';
-  return header === `Bearer ${expected}`;
+  const got = header.startsWith('Bearer ') ? header.slice(7) : '';
+  const left = createHash('sha256').update(got).digest();
+  const right = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(left, right);
+}
+
+function deliveryResult(mail, savedMessage) {
+  if (mail.sent) return { status: 200, success: true, message: `${savedMessage} Notification email sent.` };
+  if (mail.skipped) return { status: 200, success: true, message: `${savedMessage} Email was not sent.` };
+  return { status: 502, success: false, message: `${savedMessage} The notification email failed.` };
 }
 
 export default async (req, res) => {
@@ -104,7 +117,8 @@ export default async (req, res) => {
       `New booking from ${name} for ${service}. Contact: ${email}`,
       `<h2>New Booking Received</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Service:</strong> ${escapeHtml(service)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
     );
-    res.status(200).json({ success: true, message: 'Booking submitted successfully', bookingId, email: mail });
+    const delivery = deliveryResult(mail, 'Booking request saved.');
+    res.status(delivery.status).json({ success: delivery.success, message: delivery.message, bookingId, email: mail });
     return;
   }
 
@@ -119,36 +133,30 @@ export default async (req, res) => {
       res.status(429).json({ success: false, message: 'Too many quote requests. Try again later.' });
       return;
     }
-    const rows = readEnquiries();
-    const duplicate = findDuplicateQuote(rows, email, service);
-    if (duplicate) {
-      res.status(409).json({
-        success: false,
-        message: 'A quote request for this email and service is already recorded.',
-        quoteNumber: duplicate.quoteNumber,
-      });
-      return;
-    }
-    const quoteNumber = nextQuoteNumber(rows);
-    rows.push({
-      kind: 'quote',
-      quoteNumber,
+    const saved = saveQuoteRequest({
       name: String(name).trim(),
       email: String(email).trim(),
       service: String(service).trim(),
-      status: 'draft',
-      createdAt: new Date().toISOString(),
     });
-    writeEnquiries(rows);
+    if (saved.duplicate) {
+      res.status(409).json({
+        success: false,
+        message: 'A quote request for this email and service is already recorded.',
+        quoteNumber: saved.duplicate.quoteNumber,
+      });
+      return;
+    }
+    const quoteNumber = saved.saved.quoteNumber;
     const mail = await sendEmail(
       process.env.ORDER_NOTIFICATIONS_EMAIL,
       'New Quote Request',
       `New quote request ${quoteNumber} from ${name} for ${service}. Contact: ${email}`,
       `<h2>New Quote Request</h2><p><strong>Quote:</strong> ${escapeHtml(quoteNumber)}</p><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Service:</strong> ${escapeHtml(service)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
     );
-    res.status(200).json({
-      success: true,
-      message: 'Quote request submitted successfully',
+    const delivery = deliveryResult(mail, 'Quote request saved.');
+    res.status(delivery.status).json({
+      success: delivery.success,
+      message: delivery.message,
       quoteId: quoteNumber,
       quoteNumber,
       email: mail,
@@ -183,9 +191,15 @@ export default async (req, res) => {
       `Hi ${name}, thank you for contacting us.`,
       `<h2>Contact Received</h2><p>Hi ${escapeHtml(name)},</p><p>Thank you for reaching out to CEOTR Ltd.</p>`,
     );
-    res.status(200).json({
-      success: true,
-      message: 'Contact form submitted successfully',
+    const failed = [adminMail, userMail].some((item) => !item.sent && !item.skipped);
+    const skipped = [adminMail, userMail].every((item) => item.skipped);
+    res.status(failed ? 502 : 200).json({
+      success: !failed,
+      message: failed
+        ? 'Contact request saved. An email delivery failed.'
+        : skipped
+          ? 'Contact request saved. Email was not sent.'
+          : 'Contact request saved. Notification email sent.',
       contactId,
       email: { admin: adminMail, user: userMail },
     });
@@ -213,7 +227,8 @@ export default async (req, res) => {
       `New newsletter subscription from ${email}`,
       `<h2>New Newsletter Subscription</h2><p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
     );
-    res.status(200).json({ success: true, message: 'Newsletter subscription successful', subscriptionId, email: mail });
+    const delivery = deliveryResult(mail, 'Newsletter subscription saved.');
+    res.status(delivery.status).json({ success: delivery.success, message: delivery.message, subscriptionId, email: mail });
     return;
   }
 
@@ -229,6 +244,10 @@ export default async (req, res) => {
     const data = readCommerce();
     if (req.method === 'GET' && req.url === '/api/commerce') {
       res.status(200).json({ success: true, ...data, report: report(data) });
+      return;
+    }
+    if (req.method === 'GET' && req.url === '/api/commerce/audit') {
+      res.status(200).json({ success: true, audit: data.audit });
       return;
     }
     if (req.method === 'POST' && req.url === '/api/commerce/customers') {

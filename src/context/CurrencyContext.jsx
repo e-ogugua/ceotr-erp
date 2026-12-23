@@ -1,4 +1,4 @@
-import React, { createContext, useState } from 'react';
+import { createContext, useState } from 'react';
 import { CURRENCIES, DEFAULT_CURRENCY } from '../config/currency';
 
 export const CurrencyContext = createContext();

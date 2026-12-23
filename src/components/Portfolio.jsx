@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ExternalLink, Calendar, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DEMO_PROJECTS } from '../data/demoServices';
 
@@ -53,7 +53,7 @@ const Portfolio = () => {
             Our Portfolio
           </h2>
           <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-            Explore our recent projects and see how we've helped businesses achieve their goals
+            Explore our recent projects and see how we have helped businesses achieve their goals
           </p>
         </div>
 
@@ -245,7 +245,7 @@ const Portfolio = () => {
         {/* Call to Action */}
         <div className="text-center mt-12">
           <p className="text-neutral-600 mb-6">
-            Ready to start your next project? Let's discuss how we can help bring your vision to life.
+            Ready to start your next project? Let us discuss how we can help bring your vision to life.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="btn-primary">

@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext } from 'react';
 import { X, Calendar } from 'lucide-react';
 import { CurrencyContext } from '../context/CurrencyContext';
 

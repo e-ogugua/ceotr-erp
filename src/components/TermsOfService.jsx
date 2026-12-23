@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft, FileText, Scale, AlertTriangle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/demoServices';
 
@@ -47,8 +46,8 @@ const TermsOfService = () => {
                   <h3 className="text-xl font-semibold text-neutral-900 mb-4">1. Acceptance of Terms</h3>
                   <div className="space-y-4 text-neutral-700">
                     <p>
-                      By accessing and using the services of {COMPANY_INFO.fullName} ("we," "us," or "our"),
-                      you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms,
+                      By accessing and using the services of {COMPANY_INFO.fullName}, referred to here as we, us, or our,
+                      you agree to be bound by these Terms of Service. If you do not agree to these Terms,
                       please do not use our services.
                     </p>
                   </div>
